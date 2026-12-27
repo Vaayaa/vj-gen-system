@@ -81,8 +81,8 @@ models:
     claude-3-5-sonnet:
       provider: anthropic
       model: claude-3-5-sonnet-20241022
-      enabled: true
-      description: "Claude 3.5 Sonnet（备用模型）"
+      enabled: false
+      description: "Claude 3.5 Sonnet（直连 Anthropic 已禁用）"
       api_base: "https://api.anthropic.com/v1"
       capabilities:
         - lyric_analysis
@@ -98,7 +98,7 @@ models:
       provider: anthropic
       model: claude-3-opus-20240229
       enabled: false
-      description: "Claude 3 Opus（高精度模型）"
+      description: "Claude 3 Opus（直连 Anthropic 已禁用）"
       api_base: "https://api.anthropic.com/v1"
       capabilities:
         - shot_script_generation
@@ -247,7 +247,7 @@ defaults:
   audio_analysis: librosa
   vocal_separation: demucs
   llm: gpt-4o
-  llm_fallback: claude-3-5-sonnet
+  llm_fallback: gpt-4o-mini  # 使用已配置的非 Anthropic 模型；不直连 Anthropic
   image_gen: sd-xl-turbo
   video_gen: runway-gen3
   upscale: real-esrgan
