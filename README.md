@@ -73,7 +73,7 @@ vj-gen-system/
 ├── src/                    # 核心源代码
 │   ├── adapters/          # 模型适配器
 │   │   ├── audio/         # 音频分析 (librosa_adapter.py)
-│   │   ├── llm/          # LLM调用 (openai/anthropic)
+│   │   ├── llm/          # LLM适配器（OpenAI；Anthropic 直连已禁用）
 │   │   ├── image/        # 图像生成 (SD/DALL-E/Leonardo)
 │   │   └── video/        # 视频生成 (Runway/Kling/Topaz)
 │   ├── core/              # 核心逻辑
@@ -139,7 +139,8 @@ cp .env.example .env
 # 编辑 .env 填入必要的 API Keys
 # 必须配置：
 # - OPENAI_API_KEY      (GPT-4 用于歌词分析和Prompt生成)
-# - ANTHROPIC_API_KEY   (Claude 备选)
+# LLM 默认备用：config/models.yaml 指定 gpt-4o-mini。
+# 不配置或启用 Anthropic 直连；实际运行节点需另行核验。
 # - REPLICATE_API_TOKEN (Stable Diffusion)
 # - KLING_API_KEY       (视频生成)
 # 可选配置：
@@ -295,7 +296,7 @@ storage/
 
 ## 📄 许可证
 
-MIT License
+自有或获授权的原创软件源代码适用 [MITNC-1.0](LICENSE)。第三方组件及原有许可不变；数据、媒体、艺术作品和其他非代码内容保留权利，详见 [RIGHTS.md](RIGHTS.md)。
 
 ---
 
